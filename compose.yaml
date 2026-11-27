@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      AGENT_TOKEN_FILE: /run/secrets/agent_token
+      BRAVE_SEARCH_API_KEY_FILE: /run/secrets/search_key
+      WEB_SEARCH_ENABLED: ${WEB_SEARCH_ENABLED:-false}
+    volumes:
+      - datalens_data:/data
+    secrets:
+      - admin_password
+      - agent_token
+      - search_key
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 2
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+secrets:
+  admin_password:
+    file: ./secrets/admin_password.txt
+  agent_token:
+    file: ./secrets/agent_token.txt
+  search_key:
+    file: ./secrets/search_key.txt
+volumes:
+  datalens_data:

@@ -1,0 +1,1 @@
+{"name":"datalens-runtime","private":true,"version":"1.0.0","type":"module","engines":{"node":">=24.0.0"},"dependencies":{"fflate":"0.8.3","zod":"4.6.7"}}

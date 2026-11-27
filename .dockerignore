@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+web-dist
+public/assets
+.sites-runtime
+.wrangler
+.env*
+secrets
+.data
+outputs
+coverage
+*.tar.gz
+*.zip

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-17",
+  "node": "24.22.1",
+  "sheetjs": {
+    "version": "0.20.3",
+    "source": "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs",
+    "sha256": "1a0fb062ee9781b13f6687371b202aaefc53b6ce55b530c027e01f9c087b77db",
+    "license": "vendor/SHEETJS-LICENSE.txt",
+    "npm_audit_coverage": false
+  },
+  "project_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "docker_runtime_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "image_scan": "not_run_no_docker_engine",
+  "model_inference": "mock_protocol_test_only"
+}
